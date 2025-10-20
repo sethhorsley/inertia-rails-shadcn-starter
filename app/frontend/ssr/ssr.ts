@@ -10,13 +10,13 @@ interface ResolvedComponent {
   default: ReactNode & { layout?: (page: ReactNode) => ReactNode }
 }
 
-const appName = (import.meta.env.VITE_APP_NAME ?? "Rails") as string
+const appName = import.meta.env.VITE_APP_NAME ?? "React Starter Kit"
 
 createServer((page) =>
   createInertiaApp({
     page,
     render: ReactDOMServer.renderToString,
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: (name) => {
       const pages = import.meta.glob<ResolvedComponent>("../pages/**/*.tsx", {
         eager: true,
